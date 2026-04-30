@@ -95,7 +95,7 @@ const FeaturedEventBanner = () => {
 
               <div className="flex flex-wrap gap-3">
                 <Link
-                  to={`/encounter/${event.slug}`}
+                  to={`/encounter/e/${event.slug}`}
                   className="group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-background transition-all hover:gap-3"
                   style={{
                     background:
