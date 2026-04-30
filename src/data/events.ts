@@ -1,6 +1,34 @@
 import type { Event } from '@/types';
+import platinumKv from '@/assets/event-platinum-nights-loki.jpg';
+import platinumBanner from '@/assets/event-platinum-nights-banner.png';
 
 export const events: Event[] = [
+  {
+    id: 'e-0', slug: 'platinum-nights-firoj-jong', title: 'LOKI Platinum Nights — Firoj Jong', brand: 'x-force',
+    date: '2026-05-02', time: '8:00 PM', venue: 'X-Force Arena', city: 'Dhaka',
+    bannerImage: platinumBanner,
+    description: 'X-Force presents LOKI Platinum Nights featuring Firoj Jong. A high-voltage night of beats, bass and infinite energy. Step into the X.',
+    lineup: ['Firoj Jong', 'X-Force DJs', 'Special Guests'],
+    schedule: [
+      { time: '8:00 PM', activity: 'Doors Open' },
+      { time: '9:00 PM', activity: 'Opening Set' },
+      { time: '10:30 PM', activity: 'Firoj Jong — Headline' },
+      { time: '12:30 AM', activity: 'Afterparty' },
+    ],
+    ticketTiers: [
+      { id: 't-pn-1', name: 'General', price: 2000, currency: 'BDT', description: 'Standard entry', remaining: 300, maxPerOrder: 4 },
+      { id: 't-pn-2', name: 'Platinum', price: 4500, currency: 'BDT', description: 'Premium lounge + priority entry', remaining: 80, maxPerOrder: 2 },
+      { id: 't-pn-3', name: 'VVIP', price: 9000, currency: 'BDT', description: 'Backstage + meet & greet', remaining: 20, maxPerOrder: 2 },
+    ],
+    faq: [
+      { question: 'What is the age requirement?', answer: 'Strictly 18+. Valid ID required at entry.' },
+      { question: 'Can I bring my camera?', answer: 'Phones are allowed. Professional cameras require a press pass.' },
+    ],
+    isFeatured: true,
+    seoTitle: 'LOKI Platinum Nights — Firoj Jong | X-Force',
+    seoDescription: 'Register now for LOKI Platinum Nights with Firoj Jong on 2nd May. Infinite possibilities await.',
+    ogImage: platinumKv,
+  },
   {
     id: 'e-1', slug: 'nova-neon-nights', title: 'NOVA Neon Nights', brand: 'nova',
     date: '2026-04-15', time: '8:00 PM', venue: 'Infinity Arena', city: 'Dhaka',
