@@ -38,14 +38,15 @@ const ProductForm = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const back = '/admin/editions/products';
     if (isEdit && productId) {
       updateMutation.mutate({ id: productId, data: form }, {
-        onSuccess: () => { toast.success('Product updated'); navigate('/admin/products'); },
+        onSuccess: () => { toast.success('Product updated'); navigate(back); },
       });
     } else {
       const newProduct = { ...form, id: `p-${Date.now()}` } as Product;
       createMutation.mutate(newProduct, {
-        onSuccess: () => { toast.success('Product created'); navigate('/admin/products'); },
+        onSuccess: () => { toast.success('Product created'); navigate(back); },
       });
     }
   };
@@ -54,7 +55,7 @@ const ProductForm = () => {
 
   return (
     <div>
-      <button onClick={() => navigate('/admin/products')} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-4">
+      <button onClick={() => navigate('/admin/editions/products')} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-4">
         <ArrowLeft className="w-4 h-4" /> Back to Products
       </button>
       <h1 className="text-2xl font-display font-bold text-foreground mb-6">
@@ -187,7 +188,7 @@ const ProductForm = () => {
         </div>
 
         <div className="flex justify-end gap-3">
-          <Button type="button" variant="outline" onClick={() => navigate('/admin/products')}>Cancel</Button>
+          <Button type="button" variant="outline" onClick={() => navigate('/admin/editions/products')}>Cancel</Button>
           <Button type="submit" disabled={saving} className="gap-2"><Save className="w-4 h-4" /> {saving ? 'Saving…' : 'Save Product'}</Button>
         </div>
       </form>

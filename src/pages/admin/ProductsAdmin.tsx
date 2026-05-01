@@ -92,7 +92,7 @@ const ProductsAdmin = () => {
             CSV Upload
             {showCSV ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
           </Button>
-          <Link to="/admin/products/new">
+          <Link to="new">
             <Button size="sm" className="gap-2"><Plus className="w-4 h-4" /> Add Product</Button>
           </Link>
         </div>
@@ -231,7 +231,7 @@ const ProductsAdmin = () => {
 
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center justify-end gap-1">
-                      <Link to={`/admin/products/${p.id}`}><Button variant="ghost" size="icon" className="h-8 w-8"><Pencil className="w-4 h-4" /></Button></Link>
+                      <Link to={p.id}><Button variant="ghost" size="icon" className="h-8 w-8"><Pencil className="w-4 h-4" /></Button></Link>
                       <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive" onClick={() => handleDelete(p.id)}><Trash2 className="w-4 h-4" /></Button>
                     </div>
                   </td>

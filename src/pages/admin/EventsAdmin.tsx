@@ -35,7 +35,7 @@ const EventsAdmin = () => {
     <div>
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-display font-bold text-foreground">Events & Tickets</h1>
-        <Link to="/admin/events/new"><Button size="sm" className="gap-2"><Plus className="w-4 h-4" /> Add Event</Button></Link>
+        <Link to="new"><Button size="sm" className="gap-2"><Plus className="w-4 h-4" /> Add Event</Button></Link>
       </div>
 
       <div className="relative mb-4 max-w-md">
@@ -65,7 +65,7 @@ const EventsAdmin = () => {
               </div>
             </div>
             <div className="flex items-center gap-1 shrink-0">
-              <Link to={`/admin/events/${ev.id}`}><Button variant="ghost" size="icon" className="h-8 w-8"><Pencil className="w-4 h-4" /></Button></Link>
+              <Link to={ev.id}><Button variant="ghost" size="icon" className="h-8 w-8"><Pencil className="w-4 h-4" /></Button></Link>
               <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive" onClick={() => handleDelete(ev.id)}><Trash2 className="w-4 h-4" /></Button>
             </div>
           </div>

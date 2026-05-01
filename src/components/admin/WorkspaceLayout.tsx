@@ -1,63 +1,69 @@
-import { Navigate, Outlet, useLocation, Link } from 'react-router-dom';
-import { useAdminAuth } from '@/contexts/AdminAuthContext';
-import {
-  LayoutDashboard, ShoppingBag, CalendarDays, Image, LogOut, ChevronLeft, Menu,
-  Users, MessageCircle, Mail, BarChart3, Tag, ClipboardList, FileText,
-} from 'lucide-react';
-import { useState } from 'react';
+import { Outlet, Link, useLocation } from 'react-router-dom';
+import { useAdminAuth, type Workspace } from '@/contexts/AdminAuthContext';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { LogOut, ArrowLeft, type LucideIcon } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronLeft, Menu } from 'lucide-react';
 
-const navItems = [
-  { label: 'Dashboard', icon: LayoutDashboard, path: '/admin', badge: 0 },
-  { label: 'Products', icon: ShoppingBag, path: '/admin/products', badge: 0 },
-  { label: 'Events & Tickets', icon: CalendarDays, path: '/admin/events', badge: 0 },
-  { label: 'Banners & Media', icon: Image, path: '/admin/banners', badge: 0 },
-  { label: 'Site Content', icon: FileText, path: '/admin/content', badge: 0 },
-  { label: 'Discounts', icon: Tag, path: '/admin/discounts', badge: 0 },
-  { label: 'Orders', icon: ClipboardList, path: '/admin/orders', badge: 0 },
-  { label: 'Customers', icon: Users, path: '/admin/crm/customers', badge: 0 },
-  { label: 'Chatbot', icon: MessageCircle, path: '/admin/crm/chatbot', badge: 3 },
-  { label: 'Messaging', icon: Mail, path: '/admin/crm/messaging', badge: 0 },
-  { label: 'Analytics', icon: BarChart3, path: '/admin/crm/analytics', badge: 0 },
-];
+export interface WorkspaceNavItem {
+  label: string;
+  path: string;
+  icon: LucideIcon;
+  badge?: number;
+}
 
-// Mock: new order count for Dashboard badge
-const DASHBOARD_BADGE = 5;
+interface WorkspaceLayoutProps {
+  title: string;
+  workspace: Workspace;
+  accent: string; // tailwind text/border accent class, e.g. "text-primary"
+  navItems: WorkspaceNavItem[];
+}
 
-const AdminLayout = () => {
-  const { isAuthenticated, user, logout } = useAdminAuth();
+export const WorkspaceLayout = ({ title, workspace, accent, navItems }: WorkspaceLayoutProps) => {
+  const { profile, logout } = useAdminAuth();
   const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
 
-  if (!isAuthenticated) return <Navigate to="/admin/login" replace />;
-
   return (
     <div className="min-h-screen bg-background flex">
-      {/* Sidebar */}
       <aside
         className={cn(
           'fixed left-0 top-0 h-full bg-card border-r border-border z-50 flex flex-col transition-all duration-300',
           collapsed ? 'w-16' : 'w-60'
         )}
       >
-        {/* Logo */}
         <div className="h-14 flex items-center justify-between px-4 border-b border-border">
           {!collapsed && (
-            <span className="font-display font-bold text-sm bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              INFINITY CMS
-            </span>
+            <div className="flex flex-col">
+              <span className={cn('text-[10px] uppercase tracking-wider', accent)}>Workspace</span>
+              <span className="font-semibold text-sm leading-tight">{title}</span>
+            </div>
           )}
-          <button onClick={() => setCollapsed(!collapsed)} className="text-muted-foreground hover:text-foreground">
+          <button
+            onClick={() => setCollapsed(!collapsed)}
+            className="text-muted-foreground hover:text-foreground"
+            aria-label="Toggle sidebar"
+          >
             {collapsed ? <Menu className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
           </button>
         </div>
 
-        {/* Nav */}
-        <nav className="flex-1 py-4 space-y-1 px-2">
+        {!collapsed && (
+          <Link
+            to="/admin"
+            className="mx-3 mt-3 flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1.5 rounded-md hover:bg-muted/50"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            Back to Master Portal
+          </Link>
+        )}
+
+        <nav className="flex-1 py-3 space-y-1 px-2 overflow-y-auto">
           {navItems.map(item => {
-            const active = location.pathname === item.path || (item.path !== '/admin' && location.pathname.startsWith(item.path));
-            const badgeCount = item.path === '/admin' ? DASHBOARD_BADGE : item.badge;
+            const active =
+              location.pathname === item.path ||
+              (item.path !== `/admin/${workspace}` && location.pathname.startsWith(item.path));
             return (
               <Link
                 key={item.path}
@@ -71,18 +77,18 @@ const AdminLayout = () => {
               >
                 <span className="relative shrink-0">
                   <item.icon className="w-5 h-5" />
-                  {badgeCount > 0 && collapsed && (
+                  {!!item.badge && collapsed && (
                     <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold leading-none">
-                      {badgeCount > 9 ? '9+' : badgeCount}
+                      {item.badge > 9 ? '9+' : item.badge}
                     </span>
                   )}
                 </span>
                 {!collapsed && (
                   <>
                     <span className="flex-1">{item.label}</span>
-                    {badgeCount > 0 && (
+                    {!!item.badge && (
                       <span className="min-w-[20px] h-5 px-1.5 flex items-center justify-center rounded-full bg-destructive text-destructive-foreground text-[11px] font-bold leading-none">
-                        {badgeCount > 99 ? '99+' : badgeCount}
+                        {item.badge > 99 ? '99+' : item.badge}
                       </span>
                     )}
                   </>
@@ -92,10 +98,11 @@ const AdminLayout = () => {
           })}
         </nav>
 
-        {/* User / Logout */}
         <div className="border-t border-border p-3">
           {!collapsed && (
-            <p className="text-xs text-muted-foreground mb-2 truncate">{user?.email}</p>
+            <p className="text-xs text-muted-foreground mb-2 truncate">
+              {profile?.email ?? '—'}
+            </p>
           )}
           <Button
             variant="ghost"
@@ -109,7 +116,6 @@ const AdminLayout = () => {
         </div>
       </aside>
 
-      {/* Main */}
       <main className={cn('flex-1 transition-all duration-300', collapsed ? 'ml-16' : 'ml-60')}>
         <div className="p-6 max-w-7xl mx-auto">
           <Outlet />
@@ -118,5 +124,3 @@ const AdminLayout = () => {
     </div>
   );
 };
-
-export default AdminLayout;

@@ -1,328 +1,132 @@
 
-# Infinity Platform -- Full Page Build
+# Master Admin Portal — Multi-Tenant CMS, CRM & Analytics
 
-## Overview
-Build all remaining pages for the Infinity platform (13+ pages) while preserving the existing homepage ("Ground Zero"). All pages share a consistent layout shell with the existing sticky navbar and a new global footer. Client-side SEO via `react-helmet-async` provides per-route metadata, Open Graph tags, canonical URLs, and JSON-LD structured data.
+Your current admin (`/admin`) is a single flat panel with mock localStorage auth. We'll restructure it into a **Master Portal** that gates 3 vendor workspaces + a master analytics dashboard, with proper role-based access and a true block-based CMS for every page.
+
+This is a large build. I recommend executing it in **4 phases** — each phase ships something usable so you can review before we continue.
 
 ---
 
-## Architecture
-
-### Routing (react-router-dom)
-The existing single-route setup in `App.tsx` will be expanded to a full route tree. A shared `SiteLayout` wrapper provides the navbar, footer, chatbot launcher, and grain/sparkle overlays on every page.
+## Target Architecture
 
 ```text
-/                           -- Homepage (existing, untouched)
-/the-trinity                -- Trinity hub
-/the-trinity/nova           -- NOVA brand page
-/the-trinity/live-the-moment-- LTM brand page
-/the-trinity/x-force        -- X-Force brand page
-/editions                   -- Editions landing (ecommerce)
-/editions/c/:categorySlug   -- Category / PLP
-/editions/p/:productSlug    -- Product detail / PDP
-/cart                       -- Cart
-/checkout                   -- Checkout
-/order/confirmed/:orderId   -- Order confirmation
-/encounter                  -- Encounter landing (events)
-/encounter/e/:eventSlug     -- Event detail
-/encounter/checkout/:eventId-- Ticket checkout
-/encounter/confirmed/:id    -- Ticket confirmation
-/account                    -- Account dashboard
-/account/orders             -- Order history
-/account/orders/:orderId    -- Order detail
-/account/addresses          -- Saved addresses
-/account/wishlist           -- Wishlist
+/admin (Master Portal)
+├── Dashboard          → Cross-platform analytics (PV, UV, CTR, conversions)
+├── Users & Access     → Master-only: invite users, assign workspace roles
+│
+├── /admin/brands      → Workspace 1: Nova / LTM / X-Force + Homepage
+│   ├── Page Builder   (drag-drop sections, live/unlive per block)
+│   ├── Media Library
+│   ├── CRM
+│   │   ├── Customers (unified profile + history timeline)
+│   │   ├── Campaigns (Email / SMS / Push)
+│   │   └── Inbox (2-way chat)
+│   └── Analytics (brand-scoped)
+│
+├── /admin/encounter   → Workspace 2: Events vendor
+│   ├── Events CRUD + Page Builder per event
+│   ├── Ticket tiers, schedule, FAQ
+│   ├── Attendees & ticket orders
+│   ├── CRM (event-goer segment)
+│   └── Analytics
+│
+└── /admin/editions    → Workspace 3: Ecommerce vendor
+    ├── Page Builder (category + landing pages)
+    ├── Products (bulk upload, variants, stock)
+    ├── Inventory & Stock Movement
+    ├── Orders + Fulfillment / LMS status
+    ├── Discounts & Promotions
+    ├── CRM (shopper segment)
+    └── Analytics (sales, AOV, conversion)
 ```
 
-### Navbar Update
-The existing `Navbar` component will be refactored from a scroll-based section navigator into a full router-aware navigation bar:
-- On the homepage: keeps current scroll behavior
-- On other pages: links use `react-router-dom` `Link` components
-- "The Trinity" dropdown items link to `/the-trinity/nova`, etc.
-- Shopping bag icon links to `/cart`
-- User icon links to `/account`
-- Active state derived from current route (using `useLocation`)
-- Mobile hamburger menu added for smaller screens
+---
 
-### Shared Layout Shell (`SiteLayout`)
-Wraps all pages with:
-- Sticky navbar (existing, adapted for routing)
-- `GrainOverlay` + `GlobalSparkles` (existing)
-- Footer component (new)
-- Floating chatbot launcher button (new)
-- `react-helmet-async` provider
+## Phase 1 — Auth, Roles & Workspace Shell *(foundation, must come first)*
+
+**Goal:** Replace mock localStorage admin with real auth + role-based workspace gating.
+
+1. Add **Lovable Cloud auth** (email/password + Google) for admin users.
+2. Database:
+   - `profiles` (id, email, name, avatar)
+   - `app_role` enum: `master_admin`, `brands_admin`, `brands_editor`, `encounter_admin`, `encounter_editor`, `editions_admin`, `editions_editor`
+   - `user_roles` (user_id, role) — separate table, with `has_role()` SECURITY DEFINER function (per security best practice)
+   - Tighten RLS on existing tables: replace current "anyone can write" policies with role-checked ones (e.g. only `editions_*` roles can write `products`)
+3. New `/admin` shell:
+   - Master Portal landing page with 4 workspace cards (Brands / Encounter / Editions / Analytics) — each card shown only if the user has a role for it
+   - Sidebar replaced with **workspace-scoped navigation** (each workspace gets its own nav set)
+4. **Users & Access** page (master-admin only): invite users by email, assign workspace roles, revoke access.
+5. Replace `AdminAuthContext` mock with real Supabase session.
 
 ---
 
-## Mock Data Layer
+## Phase 2 — Block-Based Page Builder CMS
 
-### TypeScript Interfaces (`src/types/`)
-- `Product`, `Variant`, `Category`
-- `Event`, `TicketTier`
-- `CartItem`, `Cart`, `Order`, `OrderLineItem`
-- `TicketOrder`
-- `UserProfile`, `Address`
+**Goal:** Edit/change every component on Homepage + 3 brand pages + Encounter landing + Editions landing with drag-and-drop, per-block live/unlive, and section reordering.
 
-### Mock Data Files (`src/data/`)
-- `products.ts` -- 8-12 mock products across 3-4 categories with variants
-- `categories.ts` -- 4 categories (Apparel, Accessories, Footwear, Limited Drops)
-- `events.ts` -- 4-6 mock events with ticket tiers
-- `brands.ts` -- Brand story content for Nova, LTM, X-Force
-- Uses existing asset images where possible
-
----
-
-## CMS-like Reusable Blocks (`src/components/blocks/`)
-
-Each block is a self-contained component that can be composed on any page:
-
-| Block | Description |
-|-------|-------------|
-| `HeroBlock` | Full-width image/video hero with title overlay |
-| `EditorialText` | Large typography text section with heading + body |
-| `MediaGallery` | Responsive image/video grid |
-| `SplitFeature` | Side-by-side image + copy layout |
-| `QuoteBlock` | Centered testimonial/quote with attribution |
-| `ProductCarousel` | Horizontal scrollable product cards |
-| `EventCarousel` | Horizontal scrollable event cards |
-| `CTABand` | Full-width call-to-action strip |
-| `NewsletterModule` | Email signup form section |
+1. New tables:
+   - `cms_pages` (id, slug, workspace, title, status)
+   - `cms_sections` (id, page_id, block_type, props jsonb, sort_order, is_live, updated_at, updated_by)
+   - Block types: `hero`, `editorial_text`, `media_gallery`, `product_carousel`, `event_carousel`, `cta_band`, `quote`, `split_feature`, `newsletter`, `trinity_section`, `define_style`, `featured_event_banner` (we already have these as components in `src/components/blocks/`)
+2. **Page Builder UI** (`/admin/brands/pages/:slug` etc.):
+   - Left: section list with drag handles (using `@dnd-kit/sortable`), up/down arrows, eye icon for live/unlive, duplicate, delete
+   - Right: live preview (iframe of the actual page in edit mode)
+   - Click section → inline property editor (text, image upload to `cms-images`, color, link)
+   - Add Section button → palette of block types
+3. **Frontend rendering**: refactor `Index.tsx`, `BrandPage.tsx`, `EncounterLanding.tsx`, `EditionsLanding.tsx` to fetch sections from `cms_sections` and render dynamically (filtered by `is_live=true`). Hardcoded sections become seeded rows so nothing visually changes on day one.
+4. Seed migration converts current homepage + brand pages into `cms_sections` rows.
 
 ---
 
-## Page Specifications
+## Phase 3 — CRM (per workspace)
 
-### A) The Trinity Pages
+**Goal:** Unified customer view + multi-channel messaging + history tracking.
 
-**Trinity Hub (`/the-trinity`)**
-- `HeroBlock` with editorial manifesto text
-- 3 brand cards (using existing Trinity assets) linking to sub-pages
-- `ProductCarousel` with "Featured Products" from mock data
-- `EventCarousel` with "Featured Events" from mock data
-
-**Brand Pages (`/the-trinity/nova`, `/live-the-moment`, `/x-force`)**
-- `HeroBlock` with brand cover image (existing assets: `trinity-nova.jpg`, etc.)
-- 2-3 `EditorialText` / `SplitFeature` blocks telling the brand story
-- `ProductCarousel` filtered by brand
-- `EventCarousel` filtered by brand
-- `NewsletterModule` CTA
-- "Related Brands" links at bottom
-
-### B) Editions (Ecommerce)
-
-**Editions Landing (`/editions`)**
-- `HeroBlock` with intro
-- Category tiles grid
-- "Trending" `ProductCarousel`
-- "New Drops" `ProductCarousel`
-- CTA to browse all
-
-**Category / PLP (`/editions/c/:categorySlug`)**
-- Breadcrumbs
-- Filter sidebar (price range, size, availability)
-- Sort dropdown (featured, newest, price asc/desc)
-- Product card grid with skeleton loaders
-- Pagination controls
-- Empty state when no results
-
-**Product Detail (`/editions/p/:productSlug`)**
-- Image gallery (thumbnail strip + main image)
-- Title, price, variant selector (size/color), quantity, Add to Cart, Wishlist
-- Description + specs in accordion
-- Delivery/returns info
-- "You May Also Like" `ProductCarousel`
-- JSON-LD Product schema
-
-**Cart (`/cart`)**
-- Line items list (image, title, variant, quantity +/-, remove)
-- Promo code input
-- Order summary sidebar (subtotal, discount, total)
-- "Proceed to Checkout" CTA
-- Empty cart state
-
-**Checkout (`/checkout`)**
-- Stepper: Info > Shipping > Payment > Review
-- Guest checkout with login link
-- Address form
-- Payment method placeholder (Bangladesh gateway UI)
-- Order review + "Place Order" button
-- Redirects to confirmation on success
-
-**Order Confirmation (`/order/confirmed/:orderId`)**
-- Success state with order summary
-- "Download Invoice" button (placeholder)
-- "Track Order" link (placeholder)
-
-### C) Encounter (Event Ticketing)
-
-**Encounter Landing (`/encounter`)**
-- Featured event hero
-- Event grid with filters (date, location, price)
-- Sort (upcoming, newest)
-- Event cards showing date, venue, from-price
-- Skeleton loaders + empty state
-
-**Event Detail (`/encounter/e/:eventSlug`)**
-- Event banner hero
-- Date/time, venue, map placeholder
-- Description + lineup/schedule
-- Ticket tier selector (tier name, price, remaining qty)
-- Quantity + "Buy Tickets" CTA
-- FAQ accordion
-- JSON-LD Event schema
-
-**Ticket Checkout (`/encounter/checkout/:eventId`)**
-- Buyer info form (guest allowed)
-- Tier selection recap
-- Payment placeholder
-- "Confirm Purchase" button
-
-**Ticket Confirmation (`/encounter/confirmed/:id`)**
-- Confirmation message
-- "Download PDF Ticket" button (placeholder)
-- "View QR Code" modal (placeholder)
-- "Email sent" note
-
-### D) Account Area
-
-**Account Dashboard (`/account`)**
-- Auth gate placeholder ("Sign in to continue")
-- Dashboard cards: Recent Orders, Saved Addresses, Wishlist count
-
-**Order History (`/account/orders`)**
-- Order list table with status badges
-- Link to individual order detail
-- Empty state
-
-**Order Detail (`/account/orders/:orderId`)**
-- Order summary, items, status timeline
-
-**Addresses (`/account/addresses`)**
-- Address cards with edit/delete
-- "Add New Address" form
-- Empty state
-
-**Wishlist (`/account/wishlist`)**
-- Product card grid of wishlisted items
-- Remove from wishlist action
-- Empty state
+1. Tables:
+   - `customers` (id, email, phone, name, source_workspace, created_at, last_seen_at, tags jsonb)
+   - `customer_events` (timeline: page_view, purchase, ticket_buy, email_open, sms_reply, etc.)
+   - `campaigns` (workspace, channel: email|sms|push, audience_filter jsonb, status, scheduled_at)
+   - `messages` (campaign_id, customer_id, channel, status: queued/sent/delivered/opened/clicked/failed)
+   - `inbox_threads` + `inbox_messages` (2-way chat)
+2. **CRM UI** per workspace:
+   - **Customers** list with filters (segment by tag, brand, last activity), detail view shows full event timeline + order/ticket history
+   - **Campaigns** builder: pick channel, audience filter, template, schedule
+   - **Inbox**: live thread view (Supabase Realtime on `inbox_messages`)
+3. **Messaging channels** — set up Lovable Email infrastructure for Email; for SMS we'll integrate **Twilio** (connector); Push via Web Push API. *Phase 3 ships Email working end-to-end; SMS + Push are scaffolded with stubs you can activate by adding Twilio credentials.*
+4. Customer-side: lightweight tracker that writes `customer_events` (page_view, etc.) so analytics + CRM share the same source data.
 
 ---
 
-## SEO Implementation
+## Phase 4 — Master Analytics Dashboard
 
-- Install `react-helmet-async`
-- `SEOHead` component accepting title, description, canonical, OG image, JSON-LD object
-- Applied per-page with appropriate metadata
-- Breadcrumbs component for PLP, PDP, event detail pages
+**Goal:** Cross-platform performance metrics.
 
----
-
-## Cart State Management
-
-- React Context (`CartContext`) with `useReducer` for cart operations
-- Actions: add item, remove item, update quantity, apply promo, clear cart
-- Persisted to `localStorage`
+1. `analytics_events` table (event_name, path, session_id, customer_id, workspace, props jsonb, ts) — populated by the lightweight tracker from Phase 3.
+2. **Master Dashboard** (`/admin`):
+   - KPI cards: PV, UV, sessions, avg session duration, bounce rate, CTR (per CTA)
+   - Time-series charts (recharts, already installed) — daily/weekly/monthly toggle
+   - Funnel: Landing → Product/Event view → Add to cart/Register → Purchase
+   - Top pages, top referrers, conversion by workspace
+3. Per-workspace mini-dashboards (Brands sees brand-page traffic; Editions sees sales funnel; Encounter sees ticket conversion).
+4. CTR tracking: add a `data-cta="..."` convention on key buttons; tracker captures clicks.
 
 ---
 
-## Footer Component
+## Technical Notes
 
-- 4-column layout: Brand info, Shop (Editions links), Experience (Encounter, Trinity), Support (Account, Contact placeholder)
-- `NewsletterModule` integrated
-- Social media icon links (placeholder)
-- Copyright line
-
----
-
-## Chatbot Launcher
-
-- Floating button (bottom-right corner)
-- Branded with Infinity gradient border glow
-- Opens a placeholder chat modal on click
+- **Existing admin pages** (`ProductsAdmin`, `EventsAdmin`, `BannersAdmin`, `OrdersAdmin`, `CRMCustomers`, `CRMMessaging`, `CRMAnalytics`, `ContentAdmin`, `DiscountsAdmin`, `LogoExport`) will be **moved into their respective workspaces**, not deleted — most logic is reused, only routes + nav grouping change.
+- **RLS migration is breaking**: current policies allow anonymous writes. After Phase 1, only authenticated users with the right role can mutate. Public reads stay open for the storefront.
+- **Drag-and-drop**: `@dnd-kit/core` + `@dnd-kit/sortable` (need to install).
+- **Live preview** in page builder uses an iframe pointed at the public route with `?preview=draft` param so unlive sections also render in editor only.
+- **Seeded data preserved**: nothing currently visible on the site disappears — Phase 2's seed migration mirrors the current hardcoded layout into CMS rows.
 
 ---
 
-## Quality Standards
+## Recommendation
 
-- Mobile-first responsive design throughout
-- Skeleton loaders on all data-driven pages (PLP, PDP, events)
-- Friendly empty states with illustrations/copy
-- Keyboard-accessible focus states
-- Sufficient color contrast (WCAG AA)
-- Consistent use of existing design tokens (infinity-cyan, infinity-purple, infinity-pink)
-- `ScrollReveal` animations on section entries
-- Premium editorial typography using Outfit (display) + Space Grotesk (body)
+Approve this plan and I'll start with **Phase 1 (Auth + Workspaces + Role-based shell)**. Once that's in and you can sign in as a master admin, we'll move to Phase 2. Each phase is roughly one large build session.
 
----
-
-## Technical Details
-
-### New Dependencies
-- `react-helmet-async` -- client-side meta tag management
-
-### New Files (approximate count: 40+)
-
-**Types & Data:**
-- `src/types/index.ts`
-- `src/data/products.ts`, `categories.ts`, `events.ts`, `brands.ts`
-
-**Layout & SEO:**
-- `src/components/layout/SiteLayout.tsx`
-- `src/components/layout/Footer.tsx`
-- `src/components/layout/ChatbotLauncher.tsx`
-- `src/components/layout/Breadcrumbs.tsx`
-- `src/components/SEOHead.tsx`
-
-**CMS Blocks (9 files):**
-- `src/components/blocks/HeroBlock.tsx`
-- `src/components/blocks/EditorialText.tsx`
-- `src/components/blocks/MediaGallery.tsx`
-- `src/components/blocks/SplitFeature.tsx`
-- `src/components/blocks/QuoteBlock.tsx`
-- `src/components/blocks/ProductCarousel.tsx`
-- `src/components/blocks/EventCarousel.tsx`
-- `src/components/blocks/CTABand.tsx`
-- `src/components/blocks/NewsletterModule.tsx`
-
-**Shared Components:**
-- `src/components/ProductCard.tsx`
-- `src/components/EventCard.tsx`
-- `src/components/SkeletonGrid.tsx`
-- `src/components/EmptyState.tsx`
-- `src/components/CartContext.tsx`
-
-**Pages (20 files):**
-- `src/pages/Index.tsx` (minor update for layout integration)
-- `src/pages/trinity/TrinityHub.tsx`
-- `src/pages/trinity/BrandPage.tsx` (shared for all 3 brands)
-- `src/pages/editions/EditionsLanding.tsx`
-- `src/pages/editions/CategoryPage.tsx`
-- `src/pages/editions/ProductDetail.tsx`
-- `src/pages/editions/Cart.tsx`
-- `src/pages/editions/Checkout.tsx`
-- `src/pages/editions/OrderConfirmation.tsx`
-- `src/pages/encounter/EncounterLanding.tsx`
-- `src/pages/encounter/EventDetail.tsx`
-- `src/pages/encounter/TicketCheckout.tsx`
-- `src/pages/encounter/TicketConfirmation.tsx`
-- `src/pages/account/AccountDashboard.tsx`
-- `src/pages/account/OrderHistory.tsx`
-- `src/pages/account/OrderDetail.tsx`
-- `src/pages/account/Addresses.tsx`
-- `src/pages/account/Wishlist.tsx`
-
-**Modified Files:**
-- `src/App.tsx` -- full route tree + CartProvider + HelmetProvider
-- `src/components/Navbar.tsx` -- route-aware navigation + mobile drawer
-- `src/pages/Index.tsx` -- wrapped in SiteLayout
-
-### Build Order
-1. Types + mock data
-2. Cart context
-3. SEO + layout components (SiteLayout, Footer, Breadcrumbs, ChatbotLauncher)
-4. CMS block components
-5. Shared UI (ProductCard, EventCard, SkeletonGrid, EmptyState)
-6. Navbar refactor (route-aware + mobile)
-7. All pages (Trinity > Editions > Encounter > Account)
-8. App.tsx route tree update
+Let me know:
+1. Approve the overall architecture? Any workspace structure changes?
+2. Start with Phase 1, or do you want me to scope down/expand any phase first?
+3. For SMS in Phase 3 — confirm Twilio is okay, or prefer another provider (e.g. local BD SMS gateway)?
