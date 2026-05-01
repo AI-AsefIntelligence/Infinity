@@ -28,9 +28,24 @@ import OrderDetail from "./pages/account/OrderDetail";
 import Addresses from "./pages/account/Addresses";
 import Wishlist from "./pages/account/Wishlist";
 
+// Admin — shell
 import AdminLogin from "./pages/admin/AdminLogin";
-import AdminLayout from "./components/admin/AdminLayout";
-import AdminDashboard from "./pages/admin/AdminDashboard";
+import MasterPortal from "./pages/admin/MasterPortal";
+import MasterAnalytics from "./pages/admin/MasterAnalytics";
+import UsersAdmin from "./pages/admin/UsersAdmin";
+import LogoExport from "./pages/admin/LogoExport";
+import { ProtectedAdmin } from "./components/admin/ProtectedAdmin";
+import { ComingSoon } from "./components/admin/ComingSoon";
+
+// Admin — workspace layouts
+import BrandsLayout from "./pages/admin/brands/BrandsLayout";
+import BrandsOverview from "./pages/admin/brands/BrandsOverview";
+import EncounterLayout from "./pages/admin/encounter/EncounterLayout";
+import EncounterOverview from "./pages/admin/encounter/EncounterOverview";
+import EditionsLayout from "./pages/admin/editions/EditionsLayout";
+import EditionsOverview from "./pages/admin/editions/EditionsOverview";
+
+// Existing admin pages — mounted under their workspace paths
 import ProductsAdmin from "./pages/admin/ProductsAdmin";
 import ProductForm from "./pages/admin/ProductForm";
 import EventsAdmin from "./pages/admin/EventsAdmin";
@@ -43,7 +58,6 @@ import CRMAnalytics from "./pages/admin/CRMAnalytics";
 import DiscountsAdmin from "./pages/admin/DiscountsAdmin";
 import OrdersAdmin from "./pages/admin/OrdersAdmin";
 import ContentAdmin from "./pages/admin/ContentAdmin";
-import LogoExport from "./pages/admin/LogoExport";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -91,23 +105,63 @@ const App = () => (
                   <Route path="*" element={<NotFound />} />
                 </Route>
 
-                {/* Admin Routes */}
+                {/* ============ ADMIN ============ */}
                 <Route path="/admin/login" element={<AdminLogin />} />
-                <Route path="/admin" element={<AdminLayout />}>
-                  <Route index element={<AdminDashboard />} />
-                  <Route path="products" element={<ProductsAdmin />} />
-                  <Route path="products/:productId" element={<ProductForm />} />
-                  <Route path="events" element={<EventsAdmin />} />
-                  <Route path="events/:eventId" element={<EventForm />} />
-                  <Route path="banners" element={<BannersAdmin />} />
-                  <Route path="content" element={<ContentAdmin />} />
-                  <Route path="discounts" element={<DiscountsAdmin />} />
-                  <Route path="orders" element={<OrdersAdmin />} />
-                  <Route path="crm/customers" element={<CRMCustomers />} />
-                  <Route path="crm/chatbot" element={<CRMChatbot />} />
-                  <Route path="crm/messaging" element={<CRMMessaging />} />
-                  <Route path="crm/analytics" element={<CRMAnalytics />} />
-                  <Route path="logo-export" element={<LogoExport />} />
+
+                {/* Authenticated admin tree */}
+                <Route element={<ProtectedAdmin />}>
+                  {/* Master Portal landing */}
+                  <Route path="/admin" element={<MasterPortal />} />
+                  <Route path="/admin/analytics" element={<MasterAnalytics />} />
+                  <Route path="/admin/logo-export" element={<LogoExport />} />
+
+                  {/* Master-only */}
+                  <Route element={<ProtectedAdmin masterOnly />}>
+                    <Route path="/admin/users" element={<UsersAdmin />} />
+                  </Route>
+
+                  {/* Brands workspace */}
+                  <Route element={<ProtectedAdmin workspace="brands" />}>
+                    <Route path="/admin/brands" element={<BrandsLayout />}>
+                      <Route index element={<BrandsOverview />} />
+                      <Route path="pages" element={<ComingSoon title="Page Builder" description="Drag-and-drop section CMS for homepage and brand pages." phase="Phase 2" />} />
+                      <Route path="banners" element={<BannersAdmin />} />
+                      <Route path="content" element={<ContentAdmin />} />
+                      <Route path="crm/customers" element={<CRMCustomers />} />
+                      <Route path="crm/messaging" element={<CRMMessaging />} />
+                      <Route path="crm/chatbot" element={<CRMChatbot />} />
+                      <Route path="analytics" element={<CRMAnalytics />} />
+                    </Route>
+                  </Route>
+
+                  {/* Encounter workspace */}
+                  <Route element={<ProtectedAdmin workspace="encounter" />}>
+                    <Route path="/admin/encounter" element={<EncounterLayout />}>
+                      <Route index element={<EncounterOverview />} />
+                      <Route path="events" element={<EventsAdmin />} />
+                      <Route path="events/:eventId" element={<EventForm />} />
+                      <Route path="attendees" element={<ComingSoon title="Attendees" description="Ticket orders, check-in, refunds." phase="Phase 3" />} />
+                      <Route path="crm/customers" element={<CRMCustomers />} />
+                      <Route path="crm/messaging" element={<CRMMessaging />} />
+                      <Route path="analytics" element={<CRMAnalytics />} />
+                    </Route>
+                  </Route>
+
+                  {/* Editions workspace */}
+                  <Route element={<ProtectedAdmin workspace="editions" />}>
+                    <Route path="/admin/editions" element={<EditionsLayout />}>
+                      <Route index element={<EditionsOverview />} />
+                      <Route path="products" element={<ProductsAdmin />} />
+                      <Route path="products/:productId" element={<ProductForm />} />
+                      <Route path="inventory" element={<ComingSoon title="Inventory" description="Stock levels, movements, low-stock alerts." phase="Phase 3" />} />
+                      <Route path="orders" element={<OrdersAdmin />} />
+                      <Route path="logistics" element={<ComingSoon title="Logistics" description="Shipments, courier handoff, tracking." phase="Phase 3" />} />
+                      <Route path="discounts" element={<DiscountsAdmin />} />
+                      <Route path="crm/customers" element={<CRMCustomers />} />
+                      <Route path="crm/messaging" element={<CRMMessaging />} />
+                      <Route path="analytics" element={<CRMAnalytics />} />
+                    </Route>
+                  </Route>
                 </Route>
               </Routes>
             </BrowserRouter>
