@@ -34,8 +34,8 @@ const UsersAdmin = () => {
   const load = async () => {
     setLoading(true);
     const [{ data: profiles, error: pErr }, { data: roles, error: rErr }] = await Promise.all([
-      supabase.from('profiles').select('id, email, display_name'),
-      supabase.from('user_roles').select('user_id, role'),
+      supabase.from('profiles' as any).select('id, email, display_name'),
+      supabase.from('user_roles' as any).select('user_id, role'),
     ]);
     if (pErr || rErr) {
       toast.error(pErr?.message ?? rErr?.message ?? 'Failed to load');
@@ -60,8 +60,8 @@ const UsersAdmin = () => {
 
   const grantRole = async (userId: string, role: AppRole) => {
     const { error } = await supabase
-      .from('user_roles')
-      .insert({ user_id: userId, role, granted_by: me?.id });
+      .from('user_roles' as any)
+      .insert({ user_id: userId, role, granted_by: me?.id } as any);
     if (error) {
       toast.error(error.message);
       return;
@@ -74,7 +74,7 @@ const UsersAdmin = () => {
 
   const revokeRole = async (userId: string, role: AppRole) => {
     const { error } = await supabase
-      .from('user_roles')
+      .from('user_roles' as any)
       .delete()
       .eq('user_id', userId)
       .eq('role', role);
