@@ -18,11 +18,13 @@ const EventDetail = () => {
   if (isError) return <ErrorState title="Couldn't load event" onRetry={() => refetch()} />;
   if (!event) return <EmptyState title="Event Not Found" description="This event doesn't exist." actionLabel="Browse Events" actionLink="/encounter" />;
 
+  const isPast = event.status === 'past' || (event.date && new Date(event.date) < new Date());
   const totalTickets = Object.values(tierQty).reduce((s, q) => s + q, 0);
   const totalPrice = event.ticketTiers.reduce((s, t) => s + (tierQty[t.id] || 0) * t.price, 0);
 
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'Event', name: event.title, startDate: event.date,
+    eventStatus: isPast ? 'https://schema.org/EventScheduled' : 'https://schema.org/EventScheduled',
     location: { '@type': 'Place', name: event.venue, address: { '@type': 'PostalAddress', addressLocality: event.city } },
     offers: event.ticketTiers.map(t => ({ '@type': 'Offer', name: t.name, price: t.price, priceCurrency: t.currency, availability: t.remaining > 0 ? 'InStock' : 'SoldOut' })),
   };
@@ -33,6 +35,12 @@ const EventDetail = () => {
       <div className="relative aspect-[21/9] md:aspect-[3/1] bg-muted">
         <img src={event.bannerImage} alt={event.title} className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+        {isPast && (
+          <div className="absolute top-6 left-6 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white text-xs uppercase tracking-widest">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            Past Event · Recap
+          </div>
+        )}
       </div>
       <div className="container mx-auto px-6 -mt-20 relative z-10">
         <Breadcrumbs items={[{ label: 'Encounter', href: '/encounter' }, { label: event.title }]} />
