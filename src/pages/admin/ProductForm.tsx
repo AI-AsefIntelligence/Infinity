@@ -188,7 +188,7 @@ const ProductForm = () => {
         </div>
 
         <div className="flex justify-end gap-3">
-          <Button type="button" variant="outline" onClick={() => navigate('/admin/products')}>Cancel</Button>
+          <Button type="button" variant="outline" onClick={() => navigate('/admin/editions/products')}>Cancel</Button>
           <Button type="submit" disabled={saving} className="gap-2"><Save className="w-4 h-4" /> {saving ? 'Saving…' : 'Save Product'}</Button>
         </div>
       </form>
