@@ -27,6 +27,7 @@ import OrderHistory from "./pages/account/OrderHistory";
 import OrderDetail from "./pages/account/OrderDetail";
 import Addresses from "./pages/account/Addresses";
 import Wishlist from "./pages/account/Wishlist";
+import Signup from "./pages/auth/Signup";
 
 // Admin — shell
 import AdminLogin from "./pages/admin/AdminLogin";
