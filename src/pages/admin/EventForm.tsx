@@ -41,14 +41,15 @@ const EventForm = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const back = '/admin/encounter/events';
     if (isEdit && eventId) {
       updateMutation.mutate({ id: eventId, data: form }, {
-        onSuccess: () => { toast.success('Event updated'); navigate('/admin/events'); },
+        onSuccess: () => { toast.success('Event updated'); navigate(back); },
       });
     } else {
       const newEvent = { ...form, id: `e-${Date.now()}` } as Event;
       createMutation.mutate(newEvent, {
-        onSuccess: () => { toast.success('Event created'); navigate('/admin/events'); },
+        onSuccess: () => { toast.success('Event created'); navigate(back); },
       });
     }
   };
@@ -57,7 +58,7 @@ const EventForm = () => {
 
   return (
     <div>
-      <button onClick={() => navigate('/admin/events')} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-4">
+      <button onClick={() => navigate('/admin/encounter/events')} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-4">
         <ArrowLeft className="w-4 h-4" /> Back to Events
       </button>
       <h1 className="text-2xl font-display font-bold text-foreground mb-6">{isEdit ? `Edit: ${form.title}` : 'New Event'}</h1>
@@ -155,7 +156,7 @@ const EventForm = () => {
         </div>
 
         <div className="flex justify-end gap-3">
-          <Button type="button" variant="outline" onClick={() => navigate('/admin/events')}>Cancel</Button>
+          <Button type="button" variant="outline" onClick={() => navigate('/admin/encounter/events')}>Cancel</Button>
           <Button type="submit" disabled={saving} className="gap-2"><Save className="w-4 h-4" /> {saving ? 'Saving…' : 'Save Event'}</Button>
         </div>
       </form>
