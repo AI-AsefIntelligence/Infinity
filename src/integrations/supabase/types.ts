@@ -14,6 +14,63 @@ export type Database = {
   }
   public: {
     Tables: {
+      analytics_daily: {
+        Row: {
+          brand: string | null
+          created_at: string
+          day: string
+          id: string
+          messages_clicked: number
+          messages_opened: number
+          messages_sent: number
+          new_contacts: number
+          orders_count: number
+          pageviews: number
+          revenue: number
+          sessions: number
+          tickets_count: number
+          unique_visitors: number
+          updated_at: string
+          workspace: string
+        }
+        Insert: {
+          brand?: string | null
+          created_at?: string
+          day: string
+          id?: string
+          messages_clicked?: number
+          messages_opened?: number
+          messages_sent?: number
+          new_contacts?: number
+          orders_count?: number
+          pageviews?: number
+          revenue?: number
+          sessions?: number
+          tickets_count?: number
+          unique_visitors?: number
+          updated_at?: string
+          workspace: string
+        }
+        Update: {
+          brand?: string | null
+          created_at?: string
+          day?: string
+          id?: string
+          messages_clicked?: number
+          messages_opened?: number
+          messages_sent?: number
+          new_contacts?: number
+          orders_count?: number
+          pageviews?: number
+          revenue?: number
+          sessions?: number
+          tickets_count?: number
+          unique_visitors?: number
+          updated_at?: string
+          workspace?: string
+        }
+        Relationships: []
+      }
       categories: {
         Row: {
           created_at: string
@@ -908,6 +965,76 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      analytics_engagement: {
+        Args: { _from: string; _to: string; _workspace?: string }
+        Returns: {
+          click_rate: number
+          messages_clicked: number
+          messages_opened: number
+          messages_sent: number
+          new_contacts: number
+          open_rate: number
+          total_contacts: number
+        }[]
+      }
+      analytics_funnel: {
+        Args: { _from: string; _to: string; _workspace?: string }
+        Returns: {
+          buyers: number
+          contacts_created: number
+          identified: number
+          visitors: number
+        }[]
+      }
+      analytics_revenue: {
+        Args: { _from: string; _to: string; _workspace?: string }
+        Returns: {
+          avg_order_value: number
+          paying_customers: number
+          total_orders: number
+          total_revenue: number
+          total_tickets: number
+        }[]
+      }
+      analytics_sources: {
+        Args: { _from: string; _limit?: number; _to: string }
+        Returns: {
+          kind: string
+          source: string
+          visits: number
+        }[]
+      }
+      analytics_top_pages: {
+        Args: {
+          _from: string
+          _limit?: number
+          _to: string
+          _workspace?: string
+        }
+        Returns: {
+          path: string
+          views: number
+          visitors: number
+        }[]
+      }
+      analytics_traffic: {
+        Args: { _from: string; _to: string; _workspace?: string }
+        Returns: {
+          identified_visitors: number
+          pageviews: number
+          sessions: number
+          unique_visitors: number
+        }[]
+      }
+      analytics_traffic_series: {
+        Args: { _from: string; _to: string; _workspace?: string }
+        Returns: {
+          day: string
+          pageviews: number
+          sessions: number
+          unique_visitors: number
+        }[]
+      }
       can_write_workspace: {
         Args: { _user_id: string; _workspace: string }
         Returns: boolean
