@@ -50,6 +50,80 @@ export type Database = {
         }
         Relationships: []
       }
+      cms_pages: {
+        Row: {
+          created_at: string
+          id: string
+          is_published: boolean
+          key: string
+          title: string
+          updated_at: string
+          workspace: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          key: string
+          title: string
+          updated_at?: string
+          workspace: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          key?: string
+          title?: string
+          updated_at?: string
+          workspace?: string
+        }
+        Relationships: []
+      }
+      cms_sections: {
+        Row: {
+          block_type: string
+          created_at: string
+          id: string
+          is_live: boolean
+          page_id: string
+          props: Json
+          sort_order: number
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          block_type: string
+          created_at?: string
+          id?: string
+          is_live?: boolean
+          page_id: string
+          props?: Json
+          sort_order?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          block_type?: string
+          created_at?: string
+          id?: string
+          is_live?: boolean
+          page_id?: string
+          props?: Json
+          sort_order?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cms_sections_page_id_fkey"
+            columns: ["page_id"]
+            isOneToOne: false
+            referencedRelation: "cms_pages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       events: {
         Row: {
           banner_image: string
