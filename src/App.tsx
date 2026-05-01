@@ -176,9 +176,12 @@ const App = () => (
                       <Route path="orders" element={<OrdersAdmin />} />
                       <Route path="logistics" element={<ComingSoon title="Logistics" description="Shipments, courier handoff, tracking." phase="Phase 3" />} />
                       <Route path="discounts" element={<DiscountsAdmin />} />
-                      <Route path="crm/customers" element={<CRMCustomers />} />
-                      <Route path="crm/messaging" element={<CRMMessaging />} />
-                      <Route path="analytics" element={<CRMAnalytics />} />
+                      <Route path="crm/customers" element={<EditionsCrm.Contacts />} />
+                      <Route path="crm/customers/:contactId" element={<EditionsCrm.ContactDetail />} />
+                      <Route path="crm/segments" element={<EditionsCrm.Segments />} />
+                      <Route path="crm/lists" element={<EditionsCrm.Lists />} />
+                      <Route path="crm/messaging" element={<EditionsCrm.Campaigns />} />
+                      <Route path="analytics" element={<EditionsCrm.Analytics />} />
                     </Route>
                   </Route>
                 </Route>
