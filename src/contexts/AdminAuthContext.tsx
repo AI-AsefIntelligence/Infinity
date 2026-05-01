@@ -49,8 +49,8 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       supabase.from('profiles' as any).select('*').eq('id', uid).maybeSingle(),
       supabase.from('user_roles' as any).select('role').eq('user_id', uid),
     ]);
-    setProfile((prof as AdminProfile) ?? null);
-    setRoles(((roleRows ?? []) as { role: AppRole }[]).map(r => r.role));
+    setProfile((prof as unknown as AdminProfile) ?? null);
+    setRoles(((roleRows ?? []) as unknown as { role: AppRole }[]).map(r => r.role));
   };
 
   useEffect(() => {
