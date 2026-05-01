@@ -419,7 +419,7 @@ const HeroSection = ({ onNavigate }: HeroSectionProps) => {
   const ht = hcm['hero'] ?? {};
 
   const HeroTagline = () => (
-    <div className="absolute bottom-32 left-0 right-0 z-10 flex flex-col items-center text-center px-4">
+    <div className="absolute bottom-24 sm:bottom-28 md:bottom-32 left-0 right-0 z-10 flex flex-col items-center text-center px-4">
       <motion.p
         className="font-body text-xs sm:text-sm md:text-base tracking-[0.3em] sm:tracking-[0.5em] text-muted-foreground uppercase"
         initial={{ opacity: 0, y: 20 }}
