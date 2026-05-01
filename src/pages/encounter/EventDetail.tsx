@@ -86,31 +86,63 @@ const EventDetail = () => {
               </div>
             )}
           </div>
-          <div className="h-fit lg:sticky lg:top-24 p-6 rounded-xl border border-border/30 bg-card/50 space-y-4">
-            <h3 className="font-display font-semibold text-lg">Tickets</h3>
-            {event.ticketTiers.map(tier => (
-              <div key={tier.id} className="p-4 rounded-lg border border-border/20 space-y-2">
-                <div className="flex justify-between items-start">
-                  <div><h4 className="font-medium text-sm">{tier.name}</h4><p className="text-xs text-muted-foreground">{tier.description}</p></div>
-                  <span className="font-semibold text-sm">৳{tier.price.toLocaleString()}</span>
+          {isPast ? (
+            <div className="h-fit lg:sticky lg:top-24 p-6 rounded-2xl border border-border/30 bg-card/50 space-y-5">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] uppercase tracking-widest">
+                <CheckCircle2 className="w-3 h-3" /> Wrapped
+              </div>
+              <h3 className="font-display font-semibold text-lg leading-tight">This show has ended — relive every moment.</h3>
+              <div className="grid grid-cols-2 gap-3 text-center">
+                <div className="p-3 rounded-xl bg-background/50 border border-border/20">
+                  <Camera className="w-4 h-4 mx-auto mb-1 text-muted-foreground" />
+                  <div className="text-xl font-semibold tabular-nums">{event.gallery?.length ?? 0}</div>
+                  <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Photos</div>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-muted-foreground">{tier.remaining} remaining</span>
-                  <div className="flex items-center gap-2 border border-border/40 rounded-full">
-                    <button onClick={() => setTierQty(prev => ({ ...prev, [tier.id]: Math.max(0, (prev[tier.id] || 0) - 1) }))} className="w-7 h-7 flex items-center justify-center hover:bg-muted/50 rounded-l-full"><Minus className="w-3 h-3" /></button>
-                    <span className="text-sm w-5 text-center">{tierQty[tier.id] || 0}</span>
-                    <button onClick={() => setTierQty(prev => ({ ...prev, [tier.id]: Math.min(tier.maxPerOrder, (prev[tier.id] || 0) + 1) }))} className="w-7 h-7 flex items-center justify-center hover:bg-muted/50 rounded-r-full"><Plus className="w-3 h-3" /></button>
+                <div className="p-3 rounded-xl bg-background/50 border border-border/20">
+                  <Film className="w-4 h-4 mx-auto mb-1 text-muted-foreground" />
+                  <div className="text-xl font-semibold tabular-nums">{event.videos?.length ?? 0}</div>
+                  <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Videos</div>
+                </div>
+              </div>
+              {event.lineup && event.lineup.length > 0 && (
+                <div>
+                  <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-2">Performed</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {event.lineup.slice(0, 6).map(a => <span key={a} className="text-xs px-2 py-0.5 rounded-full bg-muted/50">{a}</span>)}
                   </div>
                 </div>
-              </div>
-            ))}
-            {totalTickets > 0 && (
-              <div className="pt-2 border-t border-border/30 space-y-2">
-                <div className="flex justify-between text-sm font-semibold"><span>{totalTickets} ticket{totalTickets > 1 ? 's' : ''}</span><span>৳{totalPrice.toLocaleString()}</span></div>
-                <Link to={`/encounter/checkout/${event.id}?tiers=${encodeURIComponent(JSON.stringify(tierQty))}`} className="block w-full text-center btn-infinity rounded-full py-3 text-sm font-medium bg-background/80 text-foreground transition-all">Buy Tickets</Link>
-              </div>
-            )}
-          </div>
+              )}
+              <Link to="/encounter" className="block w-full text-center btn-infinity rounded-full py-3 text-sm font-medium bg-background/80 text-foreground transition-all">
+                Explore upcoming events
+              </Link>
+            </div>
+          ) : (
+            <div className="h-fit lg:sticky lg:top-24 p-6 rounded-xl border border-border/30 bg-card/50 space-y-4">
+              <h3 className="font-display font-semibold text-lg">Tickets</h3>
+              {event.ticketTiers.map(tier => (
+                <div key={tier.id} className="p-4 rounded-lg border border-border/20 space-y-2">
+                  <div className="flex justify-between items-start">
+                    <div><h4 className="font-medium text-sm">{tier.name}</h4><p className="text-xs text-muted-foreground">{tier.description}</p></div>
+                    <span className="font-semibold text-sm">৳{tier.price.toLocaleString()}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-muted-foreground">{tier.remaining} remaining</span>
+                    <div className="flex items-center gap-2 border border-border/40 rounded-full">
+                      <button onClick={() => setTierQty(prev => ({ ...prev, [tier.id]: Math.max(0, (prev[tier.id] || 0) - 1) }))} className="w-7 h-7 flex items-center justify-center hover:bg-muted/50 rounded-l-full"><Minus className="w-3 h-3" /></button>
+                      <span className="text-sm w-5 text-center">{tierQty[tier.id] || 0}</span>
+                      <button onClick={() => setTierQty(prev => ({ ...prev, [tier.id]: Math.min(tier.maxPerOrder, (prev[tier.id] || 0) + 1) }))} className="w-7 h-7 flex items-center justify-center hover:bg-muted/50 rounded-r-full"><Plus className="w-3 h-3" /></button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+              {totalTickets > 0 && (
+                <div className="pt-2 border-t border-border/30 space-y-2">
+                  <div className="flex justify-between text-sm font-semibold"><span>{totalTickets} ticket{totalTickets > 1 ? 's' : ''}</span><span>৳{totalPrice.toLocaleString()}</span></div>
+                  <Link to={`/encounter/checkout/${event.id}?tiers=${encodeURIComponent(JSON.stringify(tierQty))}`} className="block w-full text-center btn-infinity rounded-full py-3 text-sm font-medium bg-background/80 text-foreground transition-all">Buy Tickets</Link>
+                </div>
+              )}
+            </div>
+          )}
         </div>
         <div className="h-16" />
       </div>
