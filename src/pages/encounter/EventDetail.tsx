@@ -55,7 +55,11 @@ const EventDetail = () => {
               </div>
             </div>
             <p className="text-muted-foreground leading-relaxed">{event.description}</p>
-            <div className="aspect-[16/9] rounded-xl bg-muted flex items-center justify-center"><span className="text-muted-foreground text-sm">Map coming soon</span></div>
+            {isPast ? (
+              <PastEventRecap event={event} />
+            ) : (
+              <div className="aspect-[16/9] rounded-xl bg-muted flex items-center justify-center"><span className="text-muted-foreground text-sm">Map coming soon</span></div>
+            )}
             {event.lineup && (
               <div>
                 <h2 className="font-display font-semibold text-xl mb-4">Lineup</h2>
