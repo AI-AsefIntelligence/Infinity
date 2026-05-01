@@ -419,7 +419,7 @@ const HeroSection = ({ onNavigate }: HeroSectionProps) => {
   const ht = hcm['hero'] ?? {};
 
   const HeroTagline = () => (
-    <div className="absolute bottom-32 left-0 right-0 z-10 flex flex-col items-center text-center px-4">
+    <div className="absolute bottom-24 sm:bottom-28 md:bottom-32 left-0 right-0 z-10 flex flex-col items-center text-center px-4">
       <motion.p
         className="font-body text-xs sm:text-sm md:text-base tracking-[0.3em] sm:tracking-[0.5em] text-muted-foreground uppercase"
         initial={{ opacity: 0, y: 20 }}
@@ -436,6 +436,43 @@ const HeroSection = ({ onNavigate }: HeroSectionProps) => {
       >
         {ht['cursor_hint'] ?? 'move cursor to reveal'}
       </motion.p>
+
+      {/* Hero CTA — Register for infinite experience */}
+      <motion.div
+        className="mt-6 sm:mt-8 flex flex-col items-center gap-2"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 1.6 }}
+      >
+        <MagneticButton strength={0.35}>
+          <Link
+            to="/signup"
+            aria-label="Register for the infinite experience — limited slots"
+            className="group relative btn-infinity rounded-full px-6 sm:px-9 py-3 sm:py-3.5 text-[11px] sm:text-sm font-display font-semibold tracking-[0.18em] sm:tracking-[0.22em] uppercase bg-background/70 text-foreground inline-flex items-center gap-2 sm:gap-3 overflow-hidden"
+          >
+            <span
+              aria-hidden
+              className="absolute inset-0 rounded-full opacity-60 blur-md -z-10 animate-pulse"
+              style={{
+                background:
+                  "linear-gradient(135deg, hsl(var(--primary)/0.55), hsl(var(--secondary)/0.45), hsl(var(--infinity-pink)/0.55))",
+              }}
+            />
+            <span className="relative">Register for the infinite experience</span>
+            <span aria-hidden className="relative text-base sm:text-lg leading-none transition-transform duration-300 group-hover:translate-x-1">
+              →
+            </span>
+          </Link>
+        </MagneticButton>
+        <motion.span
+          className="font-body text-[10px] sm:text-[11px] tracking-[0.32em] text-muted-foreground/60 uppercase"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 2 }}
+        >
+          Limited slots available
+        </motion.span>
+      </motion.div>
     </div>
   );
 

@@ -27,6 +27,7 @@ import OrderHistory from "./pages/account/OrderHistory";
 import OrderDetail from "./pages/account/OrderDetail";
 import Addresses from "./pages/account/Addresses";
 import Wishlist from "./pages/account/Wishlist";
+import Signup from "./pages/auth/Signup";
 
 // Admin — shell
 import AdminLogin from "./pages/admin/AdminLogin";
@@ -112,6 +113,9 @@ const App = () => (
                   <Route path="/account/wishlist" element={<Wishlist />} />
                   <Route path="*" element={<NotFound />} />
                 </Route>
+
+                {/* ============ AUTH (no SiteLayout chrome) ============ */}
+                <Route path="/signup" element={<Signup />} />
 
                 {/* ============ ADMIN ============ */}
                 <Route path="/admin/login" element={<AdminLogin />} />
