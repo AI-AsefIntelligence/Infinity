@@ -64,6 +64,12 @@ import BrandsPageBuilder from "./pages/admin/cms/BrandsPageBuilder";
 import EncounterPageBuilder from "./pages/admin/cms/EncounterPageBuilder";
 import EditionsPageBuilder from "./pages/admin/cms/EditionsPageBuilder";
 
+// CRM (Phase 3)
+import { makeCrmPages } from "./pages/admin/crm";
+const BrandsCrm = makeCrmPages('brands');
+const EncounterCrm = makeCrmPages('encounter');
+const EditionsCrm = makeCrmPages('editions');
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
