@@ -50,6 +50,13 @@ export interface TicketTier {
   maxPerOrder: number;
 }
 
+export interface EventVideo {
+  title: string;
+  url: string;
+  kind?: 'recap' | 'reel' | 'interview' | 'clip';
+  thumbnail?: string;
+}
+
 export interface Event extends SEOFields {
   id: string;
   slug: string;
@@ -67,6 +74,10 @@ export interface Event extends SEOFields {
   ticketTiers: TicketTier[];
   faq: { question: string; answer: string }[];
   isFeatured?: boolean;
+  status?: 'upcoming' | 'live' | 'past';
+  gallery?: string[];
+  videos?: EventVideo[];
+  recapUrl?: string;
 }
 
 export interface CartItem {

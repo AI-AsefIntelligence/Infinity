@@ -710,19 +710,23 @@ export type Database = {
           description: string
           end_date: string | null
           faq: Json
+          gallery: Json
           id: string
           is_featured: boolean
           lineup: Json | null
           og_image: string | null
+          recap_url: string | null
           schedule: Json | null
           seo_description: string | null
           seo_title: string | null
           slug: string
+          status: string
           ticket_tiers: Json
           time: string
           title: string
           updated_at: string
           venue: string
+          videos: Json
         }
         Insert: {
           banner_image?: string
@@ -733,19 +737,23 @@ export type Database = {
           description?: string
           end_date?: string | null
           faq?: Json
+          gallery?: Json
           id?: string
           is_featured?: boolean
           lineup?: Json | null
           og_image?: string | null
+          recap_url?: string | null
           schedule?: Json | null
           seo_description?: string | null
           seo_title?: string | null
           slug: string
+          status?: string
           ticket_tiers?: Json
           time?: string
           title: string
           updated_at?: string
           venue?: string
+          videos?: Json
         }
         Update: {
           banner_image?: string
@@ -756,19 +764,23 @@ export type Database = {
           description?: string
           end_date?: string | null
           faq?: Json
+          gallery?: Json
           id?: string
           is_featured?: boolean
           lineup?: Json | null
           og_image?: string | null
+          recap_url?: string | null
           schedule?: Json | null
           seo_description?: string | null
           seo_title?: string | null
           slug?: string
+          status?: string
           ticket_tiers?: Json
           time?: string
           title?: string
           updated_at?: string
           venue?: string
+          videos?: Json
         }
         Relationships: []
       }
