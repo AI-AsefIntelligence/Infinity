@@ -14,11 +14,12 @@ import { getEventsByBrand } from '@/data/events';
 import EmptyState from '@/components/EmptyState';
 import ErrorState from '@/components/ErrorState';
 
-/** Maps brand id → Tailwind font classes for headings, subtitles & body */
+/** Unified NOVA typography across all brand pages */
+const novaFonts = { heading: 'font-nova font-semibold', hero: 'font-nova font-semibold', subtitle: 'font-nova font-normal', body: 'font-nova' };
 const brandFontMap: Record<string, { heading: string; hero: string; subtitle: string; body: string }> = {
-  nova:              { heading: 'font-nova font-semibold', hero: 'font-nova font-semibold',   subtitle: 'font-nova font-normal',    body: 'font-nova' },
-  'live-the-moment': { heading: 'font-ltm-body',          hero: 'font-ltm',                  subtitle: 'font-ltm-script',           body: 'ltm-body-text' },
-  'x-force':         { heading: 'font-xforce',            hero: 'font-xforce',               subtitle: 'font-xforce',               body: 'font-xforce' },
+  nova:              novaFonts,
+  'live-the-moment': novaFonts,
+  'x-force':         novaFonts,
 };
 
 /** Maps brand id → raw CSS custom property name for accent color */
