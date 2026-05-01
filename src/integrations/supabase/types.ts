@@ -124,6 +124,471 @@ export type Database = {
           },
         ]
       }
+      crm_activity: {
+        Row: {
+          activity_type: string
+          anonymous_id: string | null
+          contact_id: string | null
+          id: string
+          metadata: Json
+          occurred_at: string
+          title: string | null
+          workspace: string | null
+        }
+        Insert: {
+          activity_type: string
+          anonymous_id?: string | null
+          contact_id?: string | null
+          id?: string
+          metadata?: Json
+          occurred_at?: string
+          title?: string | null
+          workspace?: string | null
+        }
+        Update: {
+          activity_type?: string
+          anonymous_id?: string | null
+          contact_id?: string | null
+          id?: string
+          metadata?: Json
+          occurred_at?: string
+          title?: string | null
+          workspace?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_activity_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_campaigns: {
+        Row: {
+          audience_id: string | null
+          audience_kind: string
+          body_html: string | null
+          body_text: string | null
+          channel: string
+          clicked_count: number
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          opened_count: number
+          recipients_count: number
+          scheduled_at: string | null
+          sent_at: string | null
+          sent_count: number
+          status: string
+          subject: string | null
+          updated_at: string
+          workspace: string
+        }
+        Insert: {
+          audience_id?: string | null
+          audience_kind?: string
+          body_html?: string | null
+          body_text?: string | null
+          channel?: string
+          clicked_count?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          opened_count?: number
+          recipients_count?: number
+          scheduled_at?: string | null
+          sent_at?: string | null
+          sent_count?: number
+          status?: string
+          subject?: string | null
+          updated_at?: string
+          workspace: string
+        }
+        Update: {
+          audience_id?: string | null
+          audience_kind?: string
+          body_html?: string | null
+          body_text?: string | null
+          channel?: string
+          clicked_count?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          opened_count?: number
+          recipients_count?: number
+          scheduled_at?: string | null
+          sent_at?: string | null
+          sent_count?: number
+          status?: string
+          subject?: string | null
+          updated_at?: string
+          workspace?: string
+        }
+        Relationships: []
+      }
+      crm_contact_tags: {
+        Row: {
+          contact_id: string
+          created_at: string
+          tag_id: string
+        }
+        Insert: {
+          contact_id: string
+          created_at?: string
+          tag_id: string
+        }
+        Update: {
+          contact_id?: string
+          created_at?: string
+          tag_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_contact_tags_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_contact_tags_tag_id_fkey"
+            columns: ["tag_id"]
+            isOneToOne: false
+            referencedRelation: "crm_tags"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_contacts: {
+        Row: {
+          brand_affinity: string[]
+          created_at: string
+          email: string
+          first_name: string | null
+          id: string
+          is_subscribed: boolean
+          last_name: string | null
+          last_seen_at: string | null
+          phone: string | null
+          source: string | null
+          total_orders: number
+          total_spent: number
+          total_tickets: number
+          updated_at: string
+          user_id: string | null
+          workspaces: string[]
+        }
+        Insert: {
+          brand_affinity?: string[]
+          created_at?: string
+          email: string
+          first_name?: string | null
+          id?: string
+          is_subscribed?: boolean
+          last_name?: string | null
+          last_seen_at?: string | null
+          phone?: string | null
+          source?: string | null
+          total_orders?: number
+          total_spent?: number
+          total_tickets?: number
+          updated_at?: string
+          user_id?: string | null
+          workspaces?: string[]
+        }
+        Update: {
+          brand_affinity?: string[]
+          created_at?: string
+          email?: string
+          first_name?: string | null
+          id?: string
+          is_subscribed?: boolean
+          last_name?: string | null
+          last_seen_at?: string | null
+          phone?: string | null
+          source?: string | null
+          total_orders?: number
+          total_spent?: number
+          total_tickets?: number
+          updated_at?: string
+          user_id?: string | null
+          workspaces?: string[]
+        }
+        Relationships: []
+      }
+      crm_list_members: {
+        Row: {
+          added_at: string
+          contact_id: string
+          list_id: string
+        }
+        Insert: {
+          added_at?: string
+          contact_id: string
+          list_id: string
+        }
+        Update: {
+          added_at?: string
+          contact_id?: string
+          list_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_list_members_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_list_members_list_id_fkey"
+            columns: ["list_id"]
+            isOneToOne: false
+            referencedRelation: "crm_lists"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_lists: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          name: string
+          updated_at: string
+          workspace: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          name: string
+          updated_at?: string
+          workspace: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          name?: string
+          updated_at?: string
+          workspace?: string
+        }
+        Relationships: []
+      }
+      crm_messages: {
+        Row: {
+          campaign_id: string | null
+          channel: string
+          clicked_at: string | null
+          contact_id: string | null
+          created_at: string
+          error: string | null
+          id: string
+          opened_at: string | null
+          recipient: string
+          sent_at: string | null
+          status: string
+          subject: string | null
+          workspace: string
+        }
+        Insert: {
+          campaign_id?: string | null
+          channel?: string
+          clicked_at?: string | null
+          contact_id?: string | null
+          created_at?: string
+          error?: string | null
+          id?: string
+          opened_at?: string | null
+          recipient: string
+          sent_at?: string | null
+          status?: string
+          subject?: string | null
+          workspace: string
+        }
+        Update: {
+          campaign_id?: string | null
+          channel?: string
+          clicked_at?: string | null
+          contact_id?: string | null
+          created_at?: string
+          error?: string | null
+          id?: string
+          opened_at?: string | null
+          recipient?: string
+          sent_at?: string | null
+          status?: string
+          subject?: string | null
+          workspace?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_messages_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "crm_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_messages_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_notes: {
+        Row: {
+          author_id: string | null
+          body: string
+          contact_id: string
+          created_at: string
+          id: string
+          workspace: string
+        }
+        Insert: {
+          author_id?: string | null
+          body: string
+          contact_id: string
+          created_at?: string
+          id?: string
+          workspace: string
+        }
+        Update: {
+          author_id?: string | null
+          body?: string
+          contact_id?: string
+          created_at?: string
+          id?: string
+          workspace?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_notes_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_pageviews: {
+        Row: {
+          anonymous_id: string
+          contact_id: string | null
+          id: string
+          occurred_at: string
+          path: string
+          referrer: string | null
+          session_id: string
+          user_agent: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+        }
+        Insert: {
+          anonymous_id: string
+          contact_id?: string | null
+          id?: string
+          occurred_at?: string
+          path: string
+          referrer?: string | null
+          session_id: string
+          user_agent?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Update: {
+          anonymous_id?: string
+          contact_id?: string | null
+          id?: string
+          occurred_at?: string
+          path?: string
+          referrer?: string | null
+          session_id?: string
+          user_agent?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crm_pageviews_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "crm_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crm_segments: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          name: string
+          rules: Json
+          updated_at: string
+          workspace: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          name: string
+          rules?: Json
+          updated_at?: string
+          workspace: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          name?: string
+          rules?: Json
+          updated_at?: string
+          workspace?: string
+        }
+        Relationships: []
+      }
+      crm_tags: {
+        Row: {
+          color: string
+          created_at: string
+          id: string
+          name: string
+          workspace: string
+        }
+        Insert: {
+          color?: string
+          created_at?: string
+          id?: string
+          name: string
+          workspace: string
+        }
+        Update: {
+          color?: string
+          created_at?: string
+          id?: string
+          name?: string
+          workspace?: string
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           banner_image: string

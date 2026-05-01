@@ -51,10 +51,7 @@ import ProductForm from "./pages/admin/ProductForm";
 import EventsAdmin from "./pages/admin/EventsAdmin";
 import EventForm from "./pages/admin/EventForm";
 import BannersAdmin from "./pages/admin/BannersAdmin";
-import CRMCustomers from "./pages/admin/CRMCustomers";
 import CRMChatbot from "./pages/admin/CRMChatbot";
-import CRMMessaging from "./pages/admin/CRMMessaging";
-import CRMAnalytics from "./pages/admin/CRMAnalytics";
 import DiscountsAdmin from "./pages/admin/DiscountsAdmin";
 import OrdersAdmin from "./pages/admin/OrdersAdmin";
 import ContentAdmin from "./pages/admin/ContentAdmin";
@@ -63,6 +60,12 @@ import ContentAdmin from "./pages/admin/ContentAdmin";
 import BrandsPageBuilder from "./pages/admin/cms/BrandsPageBuilder";
 import EncounterPageBuilder from "./pages/admin/cms/EncounterPageBuilder";
 import EditionsPageBuilder from "./pages/admin/cms/EditionsPageBuilder";
+
+// CRM (Phase 3)
+import { makeCrmPages } from "./pages/admin/crm";
+const BrandsCrm = makeCrmPages('brands');
+const EncounterCrm = makeCrmPages('encounter');
+const EditionsCrm = makeCrmPages('editions');
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -132,10 +135,13 @@ const App = () => (
                       <Route path="pages" element={<BrandsPageBuilder />} />
                       <Route path="banners" element={<BannersAdmin />} />
                       <Route path="content" element={<ContentAdmin />} />
-                      <Route path="crm/customers" element={<CRMCustomers />} />
-                      <Route path="crm/messaging" element={<CRMMessaging />} />
+                      <Route path="crm/customers" element={<BrandsCrm.Contacts />} />
+                      <Route path="crm/customers/:contactId" element={<BrandsCrm.ContactDetail />} />
+                      <Route path="crm/segments" element={<BrandsCrm.Segments />} />
+                      <Route path="crm/lists" element={<BrandsCrm.Lists />} />
+                      <Route path="crm/messaging" element={<BrandsCrm.Campaigns />} />
                       <Route path="crm/chatbot" element={<CRMChatbot />} />
-                      <Route path="analytics" element={<CRMAnalytics />} />
+                      <Route path="analytics" element={<BrandsCrm.Analytics />} />
                     </Route>
                   </Route>
 
@@ -147,9 +153,12 @@ const App = () => (
                       <Route path="events" element={<EventsAdmin />} />
                       <Route path="events/:eventId" element={<EventForm />} />
                       <Route path="attendees" element={<ComingSoon title="Attendees" description="Ticket orders, check-in, refunds." phase="Phase 3" />} />
-                      <Route path="crm/customers" element={<CRMCustomers />} />
-                      <Route path="crm/messaging" element={<CRMMessaging />} />
-                      <Route path="analytics" element={<CRMAnalytics />} />
+                      <Route path="crm/customers" element={<EncounterCrm.Contacts />} />
+                      <Route path="crm/customers/:contactId" element={<EncounterCrm.ContactDetail />} />
+                      <Route path="crm/segments" element={<EncounterCrm.Segments />} />
+                      <Route path="crm/lists" element={<EncounterCrm.Lists />} />
+                      <Route path="crm/messaging" element={<EncounterCrm.Campaigns />} />
+                      <Route path="analytics" element={<EncounterCrm.Analytics />} />
                     </Route>
                   </Route>
 
@@ -164,9 +173,12 @@ const App = () => (
                       <Route path="orders" element={<OrdersAdmin />} />
                       <Route path="logistics" element={<ComingSoon title="Logistics" description="Shipments, courier handoff, tracking." phase="Phase 3" />} />
                       <Route path="discounts" element={<DiscountsAdmin />} />
-                      <Route path="crm/customers" element={<CRMCustomers />} />
-                      <Route path="crm/messaging" element={<CRMMessaging />} />
-                      <Route path="analytics" element={<CRMAnalytics />} />
+                      <Route path="crm/customers" element={<EditionsCrm.Contacts />} />
+                      <Route path="crm/customers/:contactId" element={<EditionsCrm.ContactDetail />} />
+                      <Route path="crm/segments" element={<EditionsCrm.Segments />} />
+                      <Route path="crm/lists" element={<EditionsCrm.Lists />} />
+                      <Route path="crm/messaging" element={<EditionsCrm.Campaigns />} />
+                      <Route path="analytics" element={<EditionsCrm.Analytics />} />
                     </Route>
                   </Route>
                 </Route>

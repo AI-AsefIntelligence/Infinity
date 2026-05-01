@@ -1,4 +1,4 @@
-import { LayoutDashboard, Image, FileText, Users, MessageCircle, Mail, BarChart3, Sparkles } from 'lucide-react';
+import { LayoutDashboard, Image, FileText, Users, MessageCircle, Mail, BarChart3, Sparkles, Filter, ListIcon } from 'lucide-react';
 import { WorkspaceLayout } from '@/components/admin/WorkspaceLayout';
 
 const BrandsLayout = () => (
@@ -12,6 +12,8 @@ const BrandsLayout = () => (
       { label: 'Banners & Media', path: '/admin/brands/banners', icon: Image },
       { label: 'Site Content', path: '/admin/brands/content', icon: FileText },
       { label: 'Customers', path: '/admin/brands/crm/customers', icon: Users },
+      { label: 'Segments', path: '/admin/brands/crm/segments', icon: Filter },
+      { label: 'Lists', path: '/admin/brands/crm/lists', icon: ListIcon },
       { label: 'Messaging', path: '/admin/brands/crm/messaging', icon: Mail },
       { label: 'Chatbot', path: '/admin/brands/crm/chatbot', icon: MessageCircle },
       { label: 'Analytics', path: '/admin/brands/analytics', icon: BarChart3 },
