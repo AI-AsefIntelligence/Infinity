@@ -5,7 +5,8 @@ import Breadcrumbs from '@/components/layout/Breadcrumbs';
 import EmptyState from '@/components/EmptyState';
 import ErrorState from '@/components/ErrorState';
 import { useEventBySlug } from '@/services/api/hooks';
-import { Calendar, Clock, MapPin, Minus, Plus, ChevronDown, ChevronUp } from 'lucide-react';
+import { Calendar, Clock, MapPin, Minus, Plus, ChevronDown, ChevronUp, CheckCircle2, Camera, Film } from 'lucide-react';
+import PastEventRecap from '@/components/encounter/PastEventRecap';
 
 const EventDetail = () => {
   const { eventSlug } = useParams<{ eventSlug: string }>();
