@@ -42,8 +42,10 @@ const CrmSegments = ({ workspace }: Props) => {
     rules: SegmentRules;
   } | null>(null);
 
-  const openNew = () =>
-    setEditing({ name: '', description: '', rules: { match: 'all', rules: [{ field: 'is_subscribed', op: 'eq', value: 'true' }] } }) || setOpen(true);
+  const openNew = () => {
+    setEditing({ name: '', description: '', rules: { match: 'all', rules: [{ field: 'is_subscribed', op: 'eq', value: 'true' }] } });
+    setOpen(true);
+  };
 
   const openEdit = (s: any) => {
     setEditing({ id: s.id, name: s.name, description: s.description ?? '', rules: s.rules });
