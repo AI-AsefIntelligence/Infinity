@@ -143,6 +143,7 @@ const App = () => (
                   <Route element={<ProtectedAdmin workspace="encounter" />}>
                     <Route path="/admin/encounter" element={<EncounterLayout />}>
                       <Route index element={<EncounterOverview />} />
+                      <Route path="pages" element={<EncounterPageBuilder />} />
                       <Route path="events" element={<EventsAdmin />} />
                       <Route path="events/:eventId" element={<EventForm />} />
                       <Route path="attendees" element={<ComingSoon title="Attendees" description="Ticket orders, check-in, refunds." phase="Phase 3" />} />
@@ -156,6 +157,7 @@ const App = () => (
                   <Route element={<ProtectedAdmin workspace="editions" />}>
                     <Route path="/admin/editions" element={<EditionsLayout />}>
                       <Route index element={<EditionsOverview />} />
+                      <Route path="pages" element={<EditionsPageBuilder />} />
                       <Route path="products" element={<ProductsAdmin />} />
                       <Route path="products/:productId" element={<ProductForm />} />
                       <Route path="inventory" element={<ComingSoon title="Inventory" description="Stock levels, movements, low-stock alerts." phase="Phase 3" />} />
