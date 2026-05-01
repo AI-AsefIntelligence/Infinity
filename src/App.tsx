@@ -114,6 +114,9 @@ const App = () => (
                   <Route path="*" element={<NotFound />} />
                 </Route>
 
+                {/* ============ AUTH (no SiteLayout chrome) ============ */}
+                <Route path="/signup" element={<Signup />} />
+
                 {/* ============ ADMIN ============ */}
                 <Route path="/admin/login" element={<AdminLogin />} />
 
