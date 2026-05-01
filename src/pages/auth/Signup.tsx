@@ -103,7 +103,6 @@ const lastUTM = () => {
 const STEP_TITLES = ["Account", "About you", "Interests"];
 
 const Signup = () => {
-  const navigate = useNavigate();
   const { toast } = useToast();
   const [step, setStep] = useState(0);
   const [submitting, setSubmitting] = useState(false);
