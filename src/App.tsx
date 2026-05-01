@@ -59,6 +59,11 @@ import DiscountsAdmin from "./pages/admin/DiscountsAdmin";
 import OrdersAdmin from "./pages/admin/OrdersAdmin";
 import ContentAdmin from "./pages/admin/ContentAdmin";
 
+// Page Builder (Phase 2)
+import BrandsPageBuilder from "./pages/admin/cms/BrandsPageBuilder";
+import EncounterPageBuilder from "./pages/admin/cms/EncounterPageBuilder";
+import EditionsPageBuilder from "./pages/admin/cms/EditionsPageBuilder";
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -124,7 +129,7 @@ const App = () => (
                   <Route element={<ProtectedAdmin workspace="brands" />}>
                     <Route path="/admin/brands" element={<BrandsLayout />}>
                       <Route index element={<BrandsOverview />} />
-                      <Route path="pages" element={<ComingSoon title="Page Builder" description="Drag-and-drop section CMS for homepage and brand pages." phase="Phase 2" />} />
+                      <Route path="pages" element={<BrandsPageBuilder />} />
                       <Route path="banners" element={<BannersAdmin />} />
                       <Route path="content" element={<ContentAdmin />} />
                       <Route path="crm/customers" element={<CRMCustomers />} />
@@ -138,6 +143,7 @@ const App = () => (
                   <Route element={<ProtectedAdmin workspace="encounter" />}>
                     <Route path="/admin/encounter" element={<EncounterLayout />}>
                       <Route index element={<EncounterOverview />} />
+                      <Route path="pages" element={<EncounterPageBuilder />} />
                       <Route path="events" element={<EventsAdmin />} />
                       <Route path="events/:eventId" element={<EventForm />} />
                       <Route path="attendees" element={<ComingSoon title="Attendees" description="Ticket orders, check-in, refunds." phase="Phase 3" />} />
@@ -151,6 +157,7 @@ const App = () => (
                   <Route element={<ProtectedAdmin workspace="editions" />}>
                     <Route path="/admin/editions" element={<EditionsLayout />}>
                       <Route index element={<EditionsOverview />} />
+                      <Route path="pages" element={<EditionsPageBuilder />} />
                       <Route path="products" element={<ProductsAdmin />} />
                       <Route path="products/:productId" element={<ProductForm />} />
                       <Route path="inventory" element={<ComingSoon title="Inventory" description="Stock levels, movements, low-stock alerts." phase="Phase 3" />} />

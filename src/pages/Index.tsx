@@ -6,6 +6,19 @@ import FeaturedEventBanner from "@/components/FeaturedEventBanner";
 import HomepageBanner from "@/components/HomepageBanner";
 import TrinitySection from "@/components/TrinitySection";
 import DefineStyleSection from "@/components/DefineStyleSection";
+import { CmsRenderer } from "@/components/cms/CmsRenderer";
+
+const LegacyHomepage = ({ onNavigate }: { onNavigate: (s: string) => void }) => (
+  <>
+    <HeroSection onNavigate={onNavigate} />
+    <FeaturedEventBanner />
+    <HomepageBanner />
+    <div className="transition-colors duration-1000" style={{ background: "hsl(var(--section-mid))" }}>
+      <TrinitySection />
+    </div>
+    <DefineStyleSection />
+  </>
+);
 
 const Index = () => {
   const [showSplash, setShowSplash] = useState(true);
@@ -36,9 +49,7 @@ const Index = () => {
 
   const handleNavigate = (section: string) => {
     const el = document.getElementById(section);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
+    if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -47,16 +58,7 @@ const Index = () => {
       {!showSplash && (
         <>
           <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
-          <HeroSection onNavigate={handleNavigate} />
-          <FeaturedEventBanner />
-          <HomepageBanner />
-          <div
-            className="transition-colors duration-1000"
-            style={{ background: "hsl(var(--section-mid))" }}
-          >
-            <TrinitySection />
-          </div>
-          <DefineStyleSection />
+          <CmsRenderer pageKey="homepage" fallback={<LegacyHomepage onNavigate={handleNavigate} />} />
         </>
       )}
     </div>

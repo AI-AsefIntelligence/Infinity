@@ -1,4 +1,4 @@
-import { LayoutDashboard, ShoppingBag, ClipboardList, Tag, Users, Mail, BarChart3, Boxes, Truck } from 'lucide-react';
+import { LayoutDashboard, ShoppingBag, ClipboardList, Tag, Users, Mail, BarChart3, Boxes, Truck, Sparkles } from 'lucide-react';
 import { WorkspaceLayout } from '@/components/admin/WorkspaceLayout';
 
 const EditionsLayout = () => (
@@ -8,6 +8,7 @@ const EditionsLayout = () => (
     accent="text-accent"
     navItems={[
       { label: 'Overview', path: '/admin/editions', icon: LayoutDashboard },
+      { label: 'Page Builder', path: '/admin/editions/pages', icon: Sparkles },
       { label: 'Products', path: '/admin/editions/products', icon: ShoppingBag },
       { label: 'Inventory', path: '/admin/editions/inventory', icon: Boxes },
       { label: 'Orders', path: '/admin/editions/orders', icon: ClipboardList },
