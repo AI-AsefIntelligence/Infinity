@@ -92,7 +92,7 @@ const ProductsAdmin = () => {
             CSV Upload
             {showCSV ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
           </Button>
-          <Link to="/admin/products/new">
+          <Link to="new">
             <Button size="sm" className="gap-2"><Plus className="w-4 h-4" /> Add Product</Button>
           </Link>
         </div>
