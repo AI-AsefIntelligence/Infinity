@@ -7,6 +7,7 @@ import GrainOverlay from '@/components/GrainOverlay';
 import GlobalSparkles from '@/components/GlobalSparkles';
 import SmoothScroll from '@/components/SmoothScroll';
 import { useEffect } from 'react';
+import { trackPageView } from '@/lib/telemetry';
 
 const pageVariants = {
   initial: { opacity: 0, y: 12 },
@@ -23,9 +24,10 @@ const SiteLayout = () => {
   const location = useLocation();
   const isHome = location.pathname === '/';
 
-  // Scroll to top on route change
+  // Scroll to top on route change + capture page view
   useEffect(() => {
     window.scrollTo(0, 0);
+    trackPageView(location.pathname);
   }, [location.pathname]);
 
   return (
