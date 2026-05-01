@@ -324,56 +324,110 @@ export type Database = {
       crm_contacts: {
         Row: {
           brand_affinity: string[]
+          channels: Json
+          city: string | null
+          country: string | null
           created_at: string
+          date_of_birth: string | null
+          education: string | null
           email: string
+          first_anonymous_id: string | null
           first_name: string | null
+          gender: string | null
           id: string
+          interests: Json
           is_subscribed: boolean
+          language: string | null
           last_name: string | null
           last_seen_at: string | null
+          marketing_consent: boolean
+          occupation: string | null
           phone: string | null
+          shopping_frequency: string | null
+          signup_metadata: Json
+          signup_source_detail: string | null
           source: string | null
+          spend_bracket: string | null
           total_orders: number
           total_spent: number
           total_tickets: number
           updated_at: string
           user_id: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
           workspaces: string[]
         }
         Insert: {
           brand_affinity?: string[]
+          channels?: Json
+          city?: string | null
+          country?: string | null
           created_at?: string
+          date_of_birth?: string | null
+          education?: string | null
           email: string
+          first_anonymous_id?: string | null
           first_name?: string | null
+          gender?: string | null
           id?: string
+          interests?: Json
           is_subscribed?: boolean
+          language?: string | null
           last_name?: string | null
           last_seen_at?: string | null
+          marketing_consent?: boolean
+          occupation?: string | null
           phone?: string | null
+          shopping_frequency?: string | null
+          signup_metadata?: Json
+          signup_source_detail?: string | null
           source?: string | null
+          spend_bracket?: string | null
           total_orders?: number
           total_spent?: number
           total_tickets?: number
           updated_at?: string
           user_id?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
           workspaces?: string[]
         }
         Update: {
           brand_affinity?: string[]
+          channels?: Json
+          city?: string | null
+          country?: string | null
           created_at?: string
+          date_of_birth?: string | null
+          education?: string | null
           email?: string
+          first_anonymous_id?: string | null
           first_name?: string | null
+          gender?: string | null
           id?: string
+          interests?: Json
           is_subscribed?: boolean
+          language?: string | null
           last_name?: string | null
           last_seen_at?: string | null
+          marketing_consent?: boolean
+          occupation?: string | null
           phone?: string | null
+          shopping_frequency?: string | null
+          signup_metadata?: Json
+          signup_source_detail?: string | null
           source?: string | null
+          spend_bracket?: string | null
           total_orders?: number
           total_spent?: number
           total_tickets?: number
           updated_at?: string
           user_id?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
           workspaces?: string[]
         }
         Relationships: []
