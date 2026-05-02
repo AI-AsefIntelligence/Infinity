@@ -438,46 +438,6 @@ const HeroSection = ({ onNavigate }: HeroSectionProps) => {
         {ht['cursor_hint'] ?? 'move cursor to reveal'}
       </motion.p>
 
-      {/* Hero CTA — Register for infinite experience */}
-      <motion.div
-        data-hero-cta="true"
-        className="mt-6 sm:mt-8 flex flex-col items-center gap-2 pointer-events-auto relative z-40"
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, delay: 1.6 }}
-        onMouseEnter={() => {
-          setIsCtaHovered(true);
-          setIsHovering(false);
-        }}
-        onMouseLeave={() => setIsCtaHovered(false)}
-      >
-        <Link
-          to="/signup"
-          aria-label="Register for the infinite experience — limited slots"
-          className="group relative btn-infinity rounded-full px-6 sm:px-9 py-3 sm:py-3.5 text-[11px] sm:text-sm font-display font-semibold tracking-[0.18em] sm:tracking-[0.22em] uppercase bg-background text-foreground inline-flex items-center gap-2 sm:gap-3 overflow-hidden cursor-pointer"
-        >
-          <span
-            aria-hidden
-            className="absolute inset-0 rounded-full opacity-60 blur-md -z-10 animate-pulse pointer-events-none"
-            style={{
-              background:
-                "linear-gradient(135deg, hsl(var(--primary)/0.55), hsl(var(--secondary)/0.45), hsl(var(--infinity-pink)/0.55))",
-            }}
-          />
-          <span className="relative pointer-events-none">Register for the infinite experience</span>
-          <span aria-hidden className="relative text-base sm:text-lg leading-none transition-transform duration-300 group-hover:translate-x-1 pointer-events-none">
-            →
-          </span>
-        </Link>
-        <motion.span
-          className="font-body text-[10px] sm:text-[11px] tracking-[0.32em] text-muted-foreground/60 uppercase"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 2 }}
-        >
-          Limited slots available
-        </motion.span>
-      </motion.div>
     </div>
   );
 
@@ -556,6 +516,22 @@ const HeroSection = ({ onNavigate }: HeroSectionProps) => {
 
     {/* ── Below-fold reveal section ── */}
     <section className="relative z-10 flex flex-col items-center text-center py-16 md:py-24 bg-background px-4">
+      <ScrollReveal className="w-full max-w-4xl" offsetY={40} blur={12}>
+        <div className="flex flex-col items-center gap-4 mb-12 md:mb-16">
+          <p className="font-body text-[10px] sm:text-xs tracking-[0.32em] text-muted-foreground uppercase">
+            Register here for infinite experience · limited slots
+          </p>
+          <Link
+            to="/signup"
+            aria-label="Register here for infinite experience with limited slots"
+            className="group btn-infinity inline-flex items-center gap-3 rounded-full px-7 sm:px-10 py-3.5 sm:py-4 text-[11px] sm:text-sm font-display font-semibold tracking-[0.18em] sm:tracking-[0.24em] uppercase bg-background text-foreground transition-all"
+          >
+            <span>Register Here</span>
+            <span aria-hidden className="text-base leading-none transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </Link>
+        </div>
+      </ScrollReveal>
+
       {/* Sub-brands - scroll-synced 3D from left */}
       <ScrollReveal
         className="flex flex-wrap items-center justify-center gap-3 sm:gap-6"
