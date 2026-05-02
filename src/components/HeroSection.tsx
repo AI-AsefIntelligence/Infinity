@@ -367,6 +367,7 @@ const HeroSection = ({ onNavigate }: HeroSectionProps) => {
   const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
   const [pixelMouse, setPixelMouse] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
+  const [isCtaHovered, setIsCtaHovered] = useState(false);
 
   // Smooth springs for parallax
   const mx = useMotionValue(0.5);
@@ -394,6 +395,13 @@ const HeroSection = ({ onNavigate }: HeroSectionProps) => {
   const handleMouseMove = useCallback(
     (e: React.MouseEvent) => {
       if (!sectionRef.current) return;
+
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("[data-hero-cta='true']")) {
+        setIsHovering(false);
+        return;
+      }
+
       const rect = sectionRef.current.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width;
       const y = (e.clientY - rect.top) / rect.height;
@@ -411,7 +419,7 @@ const HeroSection = ({ onNavigate }: HeroSectionProps) => {
   }, []);
 
   // Mask size based on hover
-  const maskSize = isHovering ? 220 : 0;
+  const maskSize = isHovering && !isCtaHovered ? 220 : 0;
 
   // CMS content
   const { data: heroContent } = useSiteContent('hero');
@@ -439,31 +447,35 @@ const HeroSection = ({ onNavigate }: HeroSectionProps) => {
 
       {/* Hero CTA — Register for infinite experience */}
       <motion.div
-        className="mt-6 sm:mt-8 flex flex-col items-center gap-2 pointer-events-auto relative z-30"
+        data-hero-cta="true"
+        className="mt-6 sm:mt-8 flex flex-col items-center gap-2 pointer-events-auto relative z-40"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 1.6 }}
+        onMouseEnter={() => {
+          setIsCtaHovered(true);
+          setIsHovering(false);
+        }}
+        onMouseLeave={() => setIsCtaHovered(false)}
       >
-        <MagneticButton strength={0.18}>
-          <Link
-            to="/signup"
-            aria-label="Register for the infinite experience — limited slots"
-            className="group relative btn-infinity rounded-full px-6 sm:px-9 py-3 sm:py-3.5 text-[11px] sm:text-sm font-display font-semibold tracking-[0.18em] sm:tracking-[0.22em] uppercase bg-background text-foreground inline-flex items-center gap-2 sm:gap-3 overflow-hidden cursor-pointer"
-          >
-            <span
-              aria-hidden
-              className="absolute inset-0 rounded-full opacity-60 blur-md -z-10 animate-pulse pointer-events-none"
-              style={{
-                background:
-                  "linear-gradient(135deg, hsl(var(--primary)/0.55), hsl(var(--secondary)/0.45), hsl(var(--infinity-pink)/0.55))",
-              }}
-            />
-            <span className="relative pointer-events-none">Register for the infinite experience</span>
-            <span aria-hidden className="relative text-base sm:text-lg leading-none transition-transform duration-300 group-hover:translate-x-1 pointer-events-none">
-              →
-            </span>
-          </Link>
-        </MagneticButton>
+        <Link
+          to="/signup"
+          aria-label="Register for the infinite experience — limited slots"
+          className="group relative btn-infinity rounded-full px-6 sm:px-9 py-3 sm:py-3.5 text-[11px] sm:text-sm font-display font-semibold tracking-[0.18em] sm:tracking-[0.22em] uppercase bg-background text-foreground inline-flex items-center gap-2 sm:gap-3 overflow-hidden cursor-pointer"
+        >
+          <span
+            aria-hidden
+            className="absolute inset-0 rounded-full opacity-60 blur-md -z-10 animate-pulse pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(135deg, hsl(var(--primary)/0.55), hsl(var(--secondary)/0.45), hsl(var(--infinity-pink)/0.55))",
+            }}
+          />
+          <span className="relative pointer-events-none">Register for the infinite experience</span>
+          <span aria-hidden className="relative text-base sm:text-lg leading-none transition-transform duration-300 group-hover:translate-x-1 pointer-events-none">
+            →
+          </span>
+        </Link>
         <motion.span
           className="font-body text-[10px] sm:text-[11px] tracking-[0.32em] text-muted-foreground/60 uppercase"
           initial={{ opacity: 0 }}
