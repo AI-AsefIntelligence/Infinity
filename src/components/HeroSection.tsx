@@ -367,7 +367,6 @@ const HeroSection = ({ onNavigate }: HeroSectionProps) => {
   const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
   const [pixelMouse, setPixelMouse] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
-  const [isCtaHovered, setIsCtaHovered] = useState(false);
 
   // Smooth springs for parallax
   const mx = useMotionValue(0.5);
@@ -396,12 +395,6 @@ const HeroSection = ({ onNavigate }: HeroSectionProps) => {
     (e: React.MouseEvent) => {
       if (!sectionRef.current) return;
 
-      const target = e.target as HTMLElement | null;
-      if (target?.closest("[data-hero-cta='true']")) {
-        setIsHovering(false);
-        return;
-      }
-
       const rect = sectionRef.current.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width;
       const y = (e.clientY - rect.top) / rect.height;
@@ -419,7 +412,7 @@ const HeroSection = ({ onNavigate }: HeroSectionProps) => {
   }, []);
 
   // Mask size based on hover
-  const maskSize = isHovering && !isCtaHovered ? 220 : 0;
+  const maskSize = isHovering ? 220 : 0;
 
   // CMS content
   const { data: heroContent } = useSiteContent('hero');
